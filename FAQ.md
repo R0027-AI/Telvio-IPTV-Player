@@ -2,9 +2,9 @@
 
 **Where do I get channels? · Каналларни қаердан оламан?**
 
-Ask your provider for an authorized M3U/M3U8 file or URL. In Settings add a named playlist and save it. No subscription is included.
+Ask your provider for an authorized M3U/M3U8 file or URL. In Playlists add a named playlist and save it. No subscription is included.
 
-Провайдерингиздан M3U ёки M3U8 файл ёки ҳаволасини олинг. Созламаларда плейлистга ном бериб сақланг. Обуна дастурга киритилмаган.
+Провайдерингиздан M3U ёки M3U8 файл ёки ҳаволасини олинг. «Плейлистлар» бўлимида плейлистга ном бериб сақланг. Обуна дастурга киритилмаган.
 
 **Why are channels ungrouped? · Нега тоифалар йўқ?**
 
@@ -26,6 +26,6 @@ Check your provider’s simultaneous stream limit. In the small window choose Ma
 
 **Does Telvio include paid features? · Пуллик функциялар борми?**
 
-Version 1.0.3 is free to install. Your provider may charge for access.
+Version 1.1.0 is free to install. Your provider may charge for access.
 
-1.0.3 версиясини ўрнатиш бепул. Провайдер хизмати пуллик бўлиши мумкин.
+1.1.0 версиясини ўрнатиш бепул. Провайдер хизмати пуллик бўлиши мумкин.

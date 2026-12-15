@@ -5,16 +5,16 @@
 !define APP "Telvio IPTV Player"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TelvioIPTV"
 Name "${APP}"
-OutFile "Telvio-IPTV-Player-Setup.exe"
+OutFile "Telvio-IPTV-Player-1.1.0-${ARCH}-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\TelvioIPTV"
 SetCompressor zlib
 !define MUI_ICON "src\TelvioIPTV\Assets\Logo.ico"
 !define MUI_UNICON "src\TelvioIPTV\Assets\Logo.ico"
-VIProductVersion "1.0.3.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey "ProductName" "${APP}"
 VIAddVersionKey "FileDescription" "Telvio IPTV Player Setup"
-VIAddVersionKey "FileVersion" "1.0.3"
+VIAddVersionKey "FileVersion" "1.1.0"
 VIAddVersionKey "LegalCopyright" "© 2026 TelvioIPTV"
 VIAddVersionKey "CompanyName" "TelvioIPTV"
 !define MUI_WELCOMEFINISHPAGE_BITMAP "welcome.bmp"
@@ -55,6 +55,12 @@ Function un.onInit
  !insertmacro MUI_UNGETLANGUAGE
 FunctionEnd
 Function .onInit
+ !if "${ARCH}" == "x64"
+  ${IfNot} ${RunningX64}
+   MessageBox MB_OK "Windows x86: Telvio IPTV Player x86" /SD IDOK
+   Abort
+  ${EndIf}
+ !endif
  ${Unless} ${Silent}
   !insertmacro MUI_LANGDLL_DISPLAY
  ${EndUnless}
@@ -68,18 +74,10 @@ Section "Telvio IPTV Player"
  SetShellVarContext current
  IfFileExists "$INSTDIR\TelvioIPTVPlayer.exe" 0 doneCleanup
  IfFileExists "$INSTDIR\TelvioIPTVPlayer.deps.json" 0 doneCleanup
- ${If} ${RunningX64}
-  !include "locales-x64.nsh"
- ${Else}
-  !include "locales-x86.nsh"
- ${EndIf}
+ !include "locales-${ARCH}.nsh"
  doneCleanup:
  SetOutPath "$INSTDIR"
- ${If} ${RunningX64}
-  File /r "${PAYLOAD_x64}\*"
- ${Else}
-  File /r "${PAYLOAD_x86}\*"
- ${EndIf}
+ File /r "${PAYLOAD}\*"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  CreateDirectory "$SMPROGRAMS\Telvio IPTV Player"
  CreateShortcut "$SMPROGRAMS\Telvio IPTV Player\Telvio IPTV Player.lnk" "$INSTDIR\TelvioIPTVPlayer.exe" "" "$INSTDIR\TelvioIPTVPlayer.exe" 0
@@ -97,7 +95,7 @@ Section "Telvio IPTV Player"
  Delete "$INSTDIR\TelvioIPTV.runtimeconfig.json"
  WriteRegStr HKCU "${KEY}" "Publisher" "TelvioIPTV"
  WriteRegStr HKCU "${KEY}" "DisplayName" "${APP}"
- WriteRegStr HKCU "${KEY}" "DisplayVersion" "1.0.3"
+ WriteRegStr HKCU "${KEY}" "DisplayVersion" "1.1.0"
  WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\TelvioIPTVPlayer.exe,0"
  WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
@@ -115,11 +113,7 @@ Section "Uninstall"
  Delete "$SMPROGRAMS\Telvio IPTV Player\Лицензиялар.lnk"
  Delete "$SMPROGRAMS\Telvio IPTV Player\Лицензии.lnk"
  RMDir "$SMPROGRAMS\Telvio IPTV Player"
- ${If} ${RunningX64}
-  !include "remove-x64.nsh"
- ${Else}
-  !include "remove-x86.nsh"
- ${EndIf}
+ !include "remove-${ARCH}.nsh"
  Delete "$INSTDIR\Uninstall.exe"
  RMDir "$INSTDIR"
  DeleteRegKey HKCU "${KEY}"

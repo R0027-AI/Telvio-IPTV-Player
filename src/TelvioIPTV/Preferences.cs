@@ -11,6 +11,9 @@ public partial class MainWindow
     {
         Locales.SelectedIndex=Math.Max(0,Array.IndexOf(_codes,_store.Language));
         SizeBar.Value=Math.Clamp(_store.TextSize,12,20);
+        SmartSwitch.IsChecked=_store.SmartBuffer;
+        QualitySwitch.IsChecked=_store.AutoQuality;
+        RetrySwitch.IsChecked=_store.Reconnect;
         _prefs=true; ApplyPreferences();
     }
     private void FontChanged(object s,RoutedPropertyChangedEventArgs<double> e)
@@ -36,11 +39,29 @@ public partial class MainWindow
         if(_lang is not ("ru" or "uz"))_lang="en";
         FontSize=SizeBar.Value; Resources["SmallText"]=FontSize-1;
         foreach(var key in Words.Keys) Resources["L"+Words[key].id]=T(key);
+        _refreshPipLabels?.Invoke();
+        _showPipControls?.Invoke();
     }
     private void SeekClick(object s,System.Windows.Input.MouseButtonEventArgs e)=>SeekFraction(e.GetPosition((FrameworkElement)s).X/Math.Max(1,((FrameworkElement)s).ActualWidth));
     private void Rewind(object s,RoutedEventArgs e)=>Jump(-30);
     private string T(string uz)=>Words.TryGetValue(uz,out var v)?_lang=="ru"?v.ru:_lang=="en"?v.en:uz:uz;
     private static readonly Dictionary<string,(int id,string ru,string en)> Words=new() {
+        ["Созламалар"]=(1100,"Настройки","Settings"),
+        ["Мароқли томоша тилаймиз!"]=(1107,"Приятного просмотра!","Enjoy watching!"),
+        ["Ақлли буферлаш"]=(1200,"Умная буферизация","Smart buffer"),
+        ["Видео сифатини автоматик танлаш"]=(1201,"Автовыбор качества видео","Automatic video quality"),
+        ["Автоматик қайта уланиш"]=(1202,"Автопереподключение","Auto reconnect"),
+        ["Буфер"]=(1203,"Буфер","Buffer"),
+        ["сон."]=(1204,"с","s"),
+        ["Қайта уланмоқда…"]=(1205,"Переподключение…","Reconnecting…"),
+        ["Интернет ва эфир"]=(1206,"Интернет и эфир","Network and live TV"),
+        ["Сифатни танлаш провайдерга боғлиқ."]=(1207,"Выбор качества зависит от провайдера.","Quality options depend on your provider."),
+        ["Ёпиш"]=(1106,"Закрыть","Close"),
+        ["Аудио"]=(1101,"Аудио","Audio"),
+        ["Субтитрлар"]=(1102,"Субтитры","Subtitles"),
+        ["Субтитрларни ўчириш"]=(1103,"Выключить","Off"),
+        ["Йўлакчалар топилмади"]=(1104,"Дорожки не найдены","No tracks found"),
+        ["Танлаб бўлмади"]=(1105,"Не удалось выбрать дорожку","Track selection failed"),
         ["Автоматик"]=(1001,"Автоматически","Auto"),
         ["Тил"]=(0,"Язык","Language"),
         ["Шрифт"]=(1,"Размер текста","Text size"),
@@ -65,7 +86,7 @@ public partial class MainWindow
         ["Плейлист ўчирилсинми?"]=(20,"Удалить плейлист?","Delete playlist?"),
         ["＋ Плейлист"]=(21,"＋ Плейлист","＋ Playlist"),
         ["Плейлист қўшинг"]=(22,"Добавьте плейлист","Add a playlist"),
-        ["Плейлист юкланмади. ⚙ орқали қайта урининг."]=(23,"Ошибка загрузки. Повторите через ⚙.","Load failed. Retry via ⚙."),
+        ["Плейлист юкланмади. Плейлистни текширинг."]=(23,"Ошибка загрузки. Проверьте плейлист.","Load failed. Check your playlist."),
         ["EPG юкланмади"]=(24,"Ошибка загрузки EPG","EPG update failed"),
         ["Барча каналлар"]=(25,"Все каналы","All channels"),
         ["Севимлилар"]=(26,"Избранное","Favorites"),
