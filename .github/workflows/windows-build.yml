@@ -1,0 +1,44 @@
+name: Telvio IPTV Player Windows Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build Telvio IPTV Player and installer
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
+          }
+          ./BUILD_WINDOWS.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Telvio-IPTV-Player-1.0.3-Windows-x86-x64
+          path: Telvio-IPTV-Player-Setup.exe
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Telvio IPTV Player 1.0.3 for Windows'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Telvio-IPTV-Player-1.0.3-Windows-x86-x64
+      - name: Publish checked installer with checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum Telvio-IPTV-Player-Setup.exe > SHA256SUMS.txt
+          gh release create v1.0.3 Telvio-IPTV-Player-Setup.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Telvio IPTV Player 1.0.3" --notes "Windows 10 (x86 or x64) and Windows 11 (x64). Download Telvio-IPTV-Player-Setup.exe. Bring your own authorized M3U or M3U8 playlist. No channels included. See Licenses in the source tree for third-party notices and upstream links."

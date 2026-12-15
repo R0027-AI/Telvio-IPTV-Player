@@ -1,0 +1,3 @@
+Telvio IPTV Player
+Extract the Windows build artifact and launch Telvio-IPTV-Player-Setup.exe. Choose the language and installation folder. Add your playlist in Settings.
+One installer selects Windows 10 x86 or Windows 10/11 x64. .NET and MPV are bundled. No SDK, PowerShell 7 or NSIS is required to use the player.

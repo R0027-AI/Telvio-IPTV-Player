@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.m3u
+*.m3u8
+*.xmltv
+*.dat
+*.exe
+*.dll
+*.pdb
+remove-*.nsh
+locales-*.nsh

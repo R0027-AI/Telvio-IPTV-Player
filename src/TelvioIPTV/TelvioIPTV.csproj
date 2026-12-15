@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets/Logo.ico</ApplicationIcon>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64;x86</Platforms>
+    <RuntimeIdentifier Condition="'$(Platform)'=='x86'">win-x86</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)'==''">win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile Condition="'$(FullLocaleBaseline)' != 'true'">true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType Condition="'$(Configuration)' == 'Release' and '$(FullLocaleBaseline)' != 'true'">None</DebugType>
+    <SatelliteResourceLanguages Condition="'$(FullLocaleBaseline)' != 'true'">ru</SatelliteResourceLanguages>
+    <PlatformTarget Condition="'$(RuntimeIdentifier)'=='win-x86'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(RuntimeIdentifier)'=='win-x64'">x64</PlatformTarget>
+    <AssemblyName>TelvioIPTVPlayer</AssemblyName>
+    <AssemblyTitle>Telvio IPTV Player</AssemblyTitle>
+    <Product>Telvio IPTV Player</Product>
+    <Description>Telvio IPTV Player</Description>
+    <Company>TelvioIPTV</Company>
+    <Copyright>© 2026 TelvioIPTV</Copyright>
+    <Version>1.0.3</Version>
+    <RootNamespace>TelvioIPTV</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Interop/MpvPlayer.cs" Condition="'$(RuntimeIdentifier)'=='win-x86'"/>
+    <Compile Remove="Interop/MpvProcess.cs" Condition="'$(RuntimeIdentifier)'!='win-x86'"/>
+  </ItemGroup>
+  <ItemGroup><Resource Include="Assets/Logo.png"/><Resource Include="Assets/Logo.ico"/></ItemGroup>
+</Project>
