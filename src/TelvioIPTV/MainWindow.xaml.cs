@@ -42,6 +42,12 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        try { _store = PlaylistStore.Read(); }
+        catch { _locked = true; }
+        SourceInitialized += (_,_) => ApplyCaption(this);
+        Activated += (_,_) => ApplyCaption(this);
+        ContentRendered += (_,_) => ApplyCaption(this);
+        InitTracks(); InitNetwork();
         var surface = new VideoSurface { Dock = Forms.DockStyle.Fill, EscapePressed = ExitFullscreen, Arrow=HandleArrow };
         surface.Controls.Add(_videoPanel);
         VideoHost.Child = surface; Install(surface);
@@ -64,8 +70,8 @@ public partial class MainWindow : Window
     }
     private void Pause_Click(object s,RoutedEventArgs e){ _player.TogglePause(); Reveal(); }
     private void Forward(object s,RoutedEventArgs e)=>Jump(30);
-    private void Audio_Click(object s,RoutedEventArgs e)=>_player.CycleAudio();
-    private void Subtitle_Click(object s,RoutedEventArgs e)=>_player.CycleSubtitle();
+    private void Audio_Click(object s,RoutedEventArgs e)=>OpenTracks(s,false);
+    private void Subtitle_Click(object s,RoutedEventArgs e)=>OpenTracks(s,true);
     private void Fullscreen_Click(object s, RoutedEventArgs e) => ToggleFullscreen();
 
     private void ToggleFullscreen()
@@ -90,6 +96,7 @@ public partial class MainWindow : Window
         Grid.SetColumn(PlayerLayout, 0);
         Grid.SetColumnSpan(PlayerLayout, 3);
         WindowState = WindowState.Maximized;
+        StartEdge();
         VideoHost.Child?.Focus();
         Reveal();
     }
@@ -98,6 +105,7 @@ public partial class MainWindow : Window
     {
         if (!_fullscreen) return false;
         _fullscreen = false;
+        StopEdge();
         HideOverlay(); RestoreCursor();
         WindowState = WindowState.Normal;
         WindowStyle = _oldStyle;
@@ -138,10 +146,14 @@ public partial class MainWindow : Window
         PreviewKeyDown += Shortcut;
         _clock.Tick += async (_,_) => { UpdateInfo(); if(DateTime.UtcNow>=_checkAt) await FetchGuide(); };
         _clock.Start();
-        try { _store = PlaylistStore.Read(); }
-        catch { _locked = true; StatusText.Text = T("Сақланган маълумотларни очиб бўлмади. Ёзиш тўхтатилди."); return; }
+        if (_locked) { StatusText.Text = T("Сақланган маълумотларни очиб бўлмади. Ёзиш тўхтатилди."); return; }
         InitPreferences(); ApplyTheme(); ChannelsPane.Width = Math.Clamp(_store.Sidebar,200,460);
         await Activate();
+        if (!_store.PlaylistPromptShown && _store.Profiles.Count==0) {
+            Manage(this,new RoutedEventArgs());
+            _store.PlaylistPromptShown=true;
+            Persist();
+        }
     }
     private void Persist()
     {
@@ -149,13 +161,19 @@ public partial class MainWindow : Window
         try { _store.Save(); }
         catch { System.Windows.MessageBox.Show(T("Созламаларни сақлаб бўлмади.")); }
     }
-    private void Manage(object sender, RoutedEventArgs e)
+    private void SettingsClick(object sender,RoutedEventArgs e) => ShowPanel(true);
+    private void Manage(object sender,RoutedEventArgs e) => ShowPanel(false);
+    private void ShowPanel(bool settings)
     {
         if (_locked) return;
         RestoreCursor(); _idle.Stop(); _poll.Stop(); HideOverlay();
         RootLayout.IsHitTestVisible = false; KeyboardNavigation.SetTabNavigation(Editor,KeyboardNavigationMode.Cycle);
         VideoHost.Visibility = Visibility.Hidden;
+        SettingsPane.Visibility=settings?Visibility.Visible:Visibility.Collapsed;
+        PlaylistPane.Visibility=settings?Visibility.Collapsed:Visibility.Visible;
         Editor.Visibility = Visibility.Visible;
+        if(settings){ Locales.Focus(); return; }
+        PlaylistHeading.Text=T(_store.Profiles.Count==0?"Плейлист қўшинг":"Плейлистлар");
         Profiles.ItemsSource = null;
         Profiles.ItemsSource = _store.Profiles;
         Profiles.SelectedItem = Profile;
@@ -234,7 +252,7 @@ public partial class MainWindow : Window
     {
         _loading.Cancel(); _loading = new();
         var token = _loading.Token;
-        _idle.Stop(); _poll.Stop(); _click.Stop(); HideOverlay(); _pip?.Close(); RestoreCursor();  _player.Stop(); _current = null; _archive = null; Logo.Source = null;
+        _idle.Stop(); _poll.Stop(); _click.Stop(); HideOverlay(); _pip?.Close(); RestoreCursor();  _mainNet=null; _player.Stop(); _current = null; ClearTracks(); _archive = null; Logo.Source = null;
         _minute = -1; _guide.Clear(); _allChannels = new(); _view = new();
         ChannelList.ItemsSource = null; SearchBox.Clear(); ShowGroups();
         _day = DateTime.Today; DrawDays(); UpdateInfo(true);
@@ -258,8 +276,14 @@ public partial class MainWindow : Window
             StatusText.Text = $"{list.Count} "+T("канал");
             var last = list.FirstOrDefault(c => Id(c) == p.Recent.FirstOrDefault());
             if (last != null) Play(last);
+            if (list.Count>0 && !_store.NetworkShown && !Editor.IsVisible) {
+                ShowPanel(true);
+                SmartSwitch.Focus();
+                _store.NetworkShown=true;
+                Persist();
+            }
         }
-        catch { if (!token.IsCancellationRequested) StatusText.Text = T("Плейлист юкланмади. ⚙ орқали қайта урининг."); return; }
+        catch { if (!token.IsCancellationRequested) StatusText.Text = T("Плейлист юкланмади. Плейлистни текширинг."); return; }
         await FetchGuide(initial:true);
     }
     private static string Id(Channel c) => $"{c.TvgId}|{c.Group}|{c.Name}";
@@ -284,6 +308,24 @@ public partial class MainWindow : Window
         CategoryTitle.Content = T("Категориялар")+$"    {_allChannels.Count}   ⌃";
         GroupHint.Visibility = _allChannels.Count > 0 && _allChannels.All(c=>c.Group == "Гуруҳсиз")
             ? Visibility.Visible : Visibility.Collapsed;
+    }
+    private bool IsGroupLink => _current!=null && StatusText.Text==_current.Group;
+    private void GroupHover(object sender,System.Windows.Input.MouseEventArgs e)
+        => StatusText.Cursor=IsGroupLink ? System.Windows.Input.Cursors.Hand : System.Windows.Input.Cursors.Arrow;
+    private void OpenGroup(object sender,MouseButtonEventArgs e)
+    {
+        if(!IsGroupLink || _current==null)return;
+        SearchBox.Clear();
+        ChannelsPane.Visibility=Visibility.Visible;
+        CurrentFolder();
+        e.Handled=true;
+    }
+    private void CurrentFolder()
+    {
+        if(_current==null)return;
+        var folder=_current.Group;
+        var rows=_allChannels.Where(c=>string.Equals(c.Group,folder,StringComparison.OrdinalIgnoreCase)).ToList();
+        if(rows.Count>0)ShowChannels(folder.Replace("Гуруҳсиз",T("Гуруҳсиз")),rows);
     }
     private void BackClick(object s,RoutedEventArgs e)
     {
@@ -353,7 +395,8 @@ public partial class MainWindow : Window
             : new[]{"#101015","#19191F","#27272F","#F4F4F8","#ABB0C3","#412153","#DCABFF","#101017"};
         for(int i=0;i<keys.Length;i++)
             Resources[keys[i]] = new System.Windows.Media.BrushConverter().ConvertFromString(palette[i]);
-        SetTitleTheme(this,!_store.Light);
+        ApplyCaption(this);
+        ApplyPipTheme();
         ThemeButton.Content = _store.Light ? T("☾  Қора мавзу") : T("☀  Оқ мавзу");
     }
     private void MenuClick(object s,RoutedEventArgs e) {
@@ -382,7 +425,11 @@ public partial class MainWindow : Window
         }
         try { _player.Play(url); }
         catch { StatusText.Text = T("Канал очилмади"); return; }
-        _current = c; _archive = archive;
+        _mainNet=new Link(_player,url,archive==null);
+        _mainNet.Configure(_store.SmartBuffer);
+        RetryTag.Visibility=Visibility.Collapsed;
+        RateTag.Text="↓ — Mbps"; BufferTag.Text=T("Буфер")+" —";
+        _current = c; _archive = archive; StartTracks();
         SetLogo(c); RouteAudio();
         if (Profile is {} p) {
             p.Recent.Remove(Id(c)); p.Recent.Insert(0,Id(c));
@@ -483,8 +530,14 @@ public partial class MainWindow : Window
         var p = _archive ?? live;
         NowChannel.Text = _current?.Name ?? "Telvio IPTV Player";
         NowProgramme.Text = p?.Title ?? _current?.Group ?? T("Канал танланмаган");
-        Star.Content = _current?.IsFavorite == true ? T("★ Севимли") : T("☆ Севимли");
-        Details.Text = p == null ? "" : $"{p.Start.LocalDateTime:HH:mm} – {p.Stop.LocalDateTime:HH:mm}    {p.Description}";
+        bool favorite = _current?.IsFavorite == true;
+        FullStar.Content = Star.Content = favorite ? "\uE735" : "\uE734";
+        FullStar.ToolTip = Star.ToolTip = favorite ? T("★ Севимли") : T("☆ Севимли");
+        var description = p == null ? "" : $"{p.Start.LocalDateTime:HH:mm} – {p.Stop.LocalDateTime:HH:mm}    {p.Description}";
+        if (Details.Text != description) {
+            Details.Text = description;
+            DetailsScroll.ScrollToTop();
+        }
         FullProgress.Value = Progress.Value = _archive==null ? Percent(live) : Math.Clamp(100*(Position()-_archive.Start).TotalSeconds/(_archive.Stop-_archive.Start).TotalSeconds,0,100);
     }
 }

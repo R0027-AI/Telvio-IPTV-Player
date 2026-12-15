@@ -65,8 +65,7 @@ public sealed class MpvPlayer : IDisposable
     public void Stop() { if (_ready) mpv_command_string(_handle,"stop"); }
     public void TogglePause() { if (_ready) mpv_command_string(_handle,"cycle pause"); }
     public void SetVolume(int volume) { if (_ready) mpv_command_string(_handle,$"no-osd set volume {Math.Clamp(volume,0,100)}"); }
-    public void CycleAudio() { if (_ready) mpv_command_string(_handle,"cycle audio"); }
-    public void CycleSubtitle() { if (_ready) mpv_command_string(_handle,"cycle sub"); }
+    public bool SetProperty(string key,string value)=>_ready && mpv_command_string(_handle,$"no-osd set {key} {value}")>=0;
     private static string Quote(string value) => "\"" + value.Replace("\\","\\\\").Replace("\"","\\\"").Replace("\n","\\n") + "\"";
     private void Ensure() { if (!_ready) throw new InvalidOperationException("Видео плеер ҳали тайёр эмас."); }
     public void Dispose() { if (_handle != IntPtr.Zero) { mpv_terminate_destroy(_handle); _handle=IntPtr.Zero; _ready=false; } }

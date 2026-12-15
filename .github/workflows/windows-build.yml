@@ -23,11 +23,14 @@ jobs:
           ./BUILD_WINDOWS.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: Telvio-IPTV-Player-1.0.3-Windows-x86-x64
-          path: Telvio-IPTV-Player-Setup.exe
+          name: Telvio-IPTV-Player-1.1.0-Windows-x86-x64
+          path: |
+            Telvio-IPTV-Player-1.1.0-x64-Setup.exe
+            Telvio-IPTV-Player-1.1.0-x86-Setup.exe
+            RELEASE-1.1.0.md
           if-no-files-found: error
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Telvio IPTV Player 1.0.3 for Windows'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Telvio IPTV Player 1.1.0 for Windows'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -35,10 +38,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Telvio-IPTV-Player-1.0.3-Windows-x86-x64
+          name: Telvio-IPTV-Player-1.1.0-Windows-x86-x64
       - name: Publish checked installer with checksum
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum Telvio-IPTV-Player-Setup.exe > SHA256SUMS.txt
-          gh release create v1.0.3 Telvio-IPTV-Player-Setup.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Telvio IPTV Player 1.0.3" --notes "Windows 10 (x86 or x64) and Windows 11 (x64). Download Telvio-IPTV-Player-Setup.exe. Bring your own authorized M3U or M3U8 playlist. No channels included. See Licenses in the source tree for third-party notices and upstream links."
+          sha256sum Telvio-IPTV-Player-1.1.0-x{64,86}-Setup.exe > SHA256SUMS.txt
+          gh release create v1.1.0 Telvio-IPTV-Player-1.1.0-x{64,86}-Setup.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Telvio IPTV Player v1.1.0" --notes-file RELEASE-1.1.0.md

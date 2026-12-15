@@ -78,8 +78,7 @@ public sealed class MpvPlayer : IDisposable
     public void Stop()=>Send("stop");
     public void TogglePause()=>Send("cycle","pause");
     public void SetVolume(int volume)=>Send("set_property","volume",Math.Clamp(volume,0,100));
-    public void CycleAudio()=>Send("cycle","audio");
-    public void CycleSubtitle()=>Send("cycle","sub");
+    public bool SetProperty(string key,string value)=>Send("set_property",key,value)!="—";
     public void Dispose()
     {
         pipe?.Dispose();

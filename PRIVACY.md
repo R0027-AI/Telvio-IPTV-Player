@@ -1,6 +1,6 @@
 # Privacy policy · Махфийлик сиёсати
 
-TelvioIPTV · Telvio IPTV Player 1.0.3 for Windows · 15 December 2026
+TelvioIPTV · Telvio IPTV Player 1.1.0 for Windows · 16 December 2026
 
 ## What stays on your PC
 
@@ -14,7 +14,7 @@ Opening a playlist, displaying logos, refreshing the guide, playing live TV or u
 
 ## Your controls
 
-Remove a playlist in Settings to remove its saved profile. Uninstalling can leave local data behind. To erase profiles, history, preferences and cached guides, close the player and remove the TelvioIPTV data folder above. If you migrated, check for an older profile at `%LOCALAPPDATA%\BestIPTV\playlists.dat` which may be imported on first launch. This does not erase original playlist files or provider records.
+Remove a playlist in Playlists to remove its saved profile. Uninstalling can leave local data behind. To erase profiles, history, preferences and cached guides, close the player and remove the TelvioIPTV data folder above. If you migrated, check for an older profile at `%LOCALAPPDATA%\BestIPTV\playlists.dat` which may be imported on first launch. This does not erase original playlist files or provider records.
 
 GitHub handles downloads and public support posts under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Use [Support](SUPPORT.md) for general privacy questions. Never post personal data or playlist links.
 

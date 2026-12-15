@@ -1,8 +1,8 @@
 # Telvio IPTV Player
 
-**1.0.3** · Windows 10 (32 ва 64 бит) ва Windows 11 (64 бит) · [English](README.md)
+**1.1.0** · Windows 10 (32 ва 64 бит) ва Windows 11 (64 бит) · [English](README.md)
 
-[Юклаб олиш](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/latest/download/Telvio-IPTV-Player-Setup.exe) · [Махфийлик](PRIVACY.md) · [Савол-жавоб](FAQ.md) · [Тизим талаблари](REQUIREMENTS.md) · [Ёрдам](SUPPORT.md) · [Ўзгаришлар](CHANGELOG.md) · [Режалар](ROADMAP.md) · [Расмлар](SCREENSHOTS.md)
+[Юклаб олиш x64](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x64-Setup.exe) · [Юклаб олиш x86](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x86-Setup.exe) · [Махфийлик](PRIVACY.md) · [Савол-жавоб](FAQ.md) · [Тизим талаблари](REQUIREMENTS.md) · [Ёрдам](SUPPORT.md) · [Ўзгаришлар](CHANGELOG.md) · [Режалар](ROADMAP.md) · [Расмлар](SCREENSHOTS.md)
 
 Telvio — Windows’да **ўзингизнинг M3U ёки M3U8 плейлистингиз орқали IPTV кўриш** учун плеер. Провайдер ҳаволасини бир марта сақланг. Кейин канални тоифадан, қидирув орқали ёки севимлилар рўйхатидан танланг.
 
@@ -23,8 +23,8 @@ Telvio — Windows’да **ўзингизнинг M3U ёки M3U8 плейли�
 ## Ишни бошлаш
 
 1. Саҳифа юқорисидаги «Юклаб олиш» ҳаволасини босинг.
-2. `Telvio-IPTV-Player-Setup.exe` файлини ишга туширинг. Ўрнатувчи Windows’га мос версияни ўзи танлайди. MPV ва .NET дастур таркибига киритилган.
-3. Созламаларда плейлистга ном беринг, ҳаволасини киритинг ёки файлни танлаб сақланг. Провайдер теледастур берган бўлса, уни ҳам қўшинг.
+2. Windows 10/11 (64 бит) учун x64, Windows 10 (32 бит) учун x86 ўрнатувчисини ишга туширинг. MPV ва .NET тўпламга киритилган.
+3. «Плейлистлар» бўлимида плейлистга ном беринг, ҳаволасини киритинг ёки файлни танлаб сақланг. Провайдер теледастур берган бўлса, уни ҳам қўшинг.
 
 | Бошқарув | Вазифаси |
 | --- | --- |

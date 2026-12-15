@@ -85,13 +85,15 @@ Test-Engine $out $arch
 }
 $compiler = 'C:\Program Files (x86)\NSIS\makensis.exe'
 if (!(Test-Path $compiler)) { $compiler = 'makensis.exe' }
-& $compiler /INPUTCHARSET UTF8 "/DPAYLOAD_x86=$temp\x86" "/DPAYLOAD_x64=$temp\x64" setup.nsi
-if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+foreach ($arch in 'x86','x64') {
+    & $compiler /INPUTCHARSET UTF8 "/DARCH=$arch" "/DPAYLOAD=$temp\$arch" setup.nsi
+    if ($LASTEXITCODE -ne 0) { throw "Installer build failed for $arch" }
+}
 if ($env:GITHUB_ACTIONS -eq "true") {
 $installed = "$temp\installed"
 Copy-Item "$temp/full-x64" $installed -Recurse
 Set-Content "$installed/de/user.txt" 'keep'
-$setup = Start-Process .\Telvio-IPTV-Player-Setup.exe -ArgumentList "/S /D=$installed" -PassThru -Wait
+$setup = Start-Process .\Telvio-IPTV-Player-1.1.0-x64-Setup.exe -ArgumentList "/S /D=$installed" -PassThru -Wait
 if ($setup.ExitCode -ne 0 -or (Test-Path "$installed/mpv.exe")) { throw "Installer selection failed" }
 if (!(Test-Path "$installed/de/user.txt")) { throw "Unexpected cleanup" }
 foreach ($locale in $unused) {
@@ -106,5 +108,13 @@ Write-Host "Upgrade and license hashes passed"
 Test-Engine $installed x64
 Start-Process "$installed\Uninstall.exe" -ArgumentList "/S _?=$installed" -Wait
 if (Test-Path "$installed/TelvioIPTVPlayer.exe") { throw "Uninstall failed" }
+}
+if ($env:GITHUB_ACTIONS -eq "true") {
+    $test86 = "$temp\installed86"
+    $result = Start-Process .\Telvio-IPTV-Player-1.1.0-x86-Setup.exe -ArgumentList "/S /D=$test86" -PassThru -Wait
+    if ($result.ExitCode -ne 0 -or !(Test-Path "$test86/mpv.exe")) { throw "x86 install failed" }
+    Test-Engine $test86 x86
+    Start-Process "$test86\Uninstall.exe" -ArgumentList "/S _?=$test86" -Wait
+    if (Test-Path "$test86/TelvioIPTVPlayer.exe") { throw "x86 uninstall failed" }
 }
 Remove-Item -LiteralPath $temp.FullName -Recurse -Force

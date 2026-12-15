@@ -1,8 +1,8 @@
 # Telvio IPTV Player
 
-**1.0.3** · Windows 10 (x86, x64) and Windows 11 (x64) · [Ўзбекча](README_UZ.md)
+**1.1.0** · Windows 10 (x86, x64) and Windows 11 (x64) · [Ўзбекча](README_UZ.md)
 
-[Download](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/latest/download/Telvio-IPTV-Player-Setup.exe) · [Privacy](PRIVACY.md) · [FAQ](FAQ.md) · [Requirements](REQUIREMENTS.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Screenshots](SCREENSHOTS.md)
+[Download x64](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x64-Setup.exe) · [Download x86](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x86-Setup.exe) · [Privacy](PRIVACY.md) · [FAQ](FAQ.md) · [Requirements](REQUIREMENTS.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Screenshots](SCREENSHOTS.md)
 
 Telvio is a Windows player for **live IPTV from your own M3U or M3U8 playlists**. Save a provider’s playlist once, then pick a channel by category, search or favorites.
 
@@ -23,8 +23,8 @@ Telvio is a Windows player for **live IPTV from your own M3U or M3U8 playlists**
 ## Start watching
 
 1. Select **Download** at the top of this page for the Windows installer.
-2. Run `Telvio-IPTV-Player-Setup.exe`. The installer selects the architecture automatically. MPV and .NET are included.
-3. Open Settings, name your playlist, enter its URL or select a file, then save. Add your provider’s guide if available.
+2. Run the x64 installer for 64-bit Windows 10/11 or x86 for 32-bit Windows 10. MPV and .NET are included.
+3. Open Playlists, name your playlist, enter its URL or select a file, then save. Add your provider’s guide if available.
 
 | Control | Action |
 | --- | --- |
