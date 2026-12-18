@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement for Telvio for Windows.
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Remove playlist URLs, credentials, tokens and provider account details, including from screenshots. Search existing issues before submitting."
+  - type: textarea
+    id: detail0
+    attributes:
+      label: What are you trying to do?
+      description: Describe the problem you encounter.
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: Proposed change
+      description: How should the player behave?
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: Workaround
+      description: What do you currently do instead?
+    validations:
+      required: false

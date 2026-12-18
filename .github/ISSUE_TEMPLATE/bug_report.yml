@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a problem in Telvio for Windows.
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Remove playlist URLs, credentials, tokens and provider account details, including from screenshots. Search existing issues before submitting."
+  - type: textarea
+    id: detail0
+    attributes:
+      label: Environment
+      description: Telvio version, Windows version and x64 or x86.
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: Additional details
+      description: Include sanitized error messages or screenshots if helpful.
+    validations:
+      required: false

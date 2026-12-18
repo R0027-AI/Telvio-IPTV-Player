@@ -2,7 +2,7 @@
 
 **1.1.0** · Windows 10 (x86, x64) and Windows 11 (x64) · [Ўзбекча](README_UZ.md)
 
-[Download x64](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x64-Setup.exe) · [Download x86](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x86-Setup.exe) · [Privacy](PRIVACY.md) · [FAQ](FAQ.md) · [Requirements](REQUIREMENTS.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Screenshots](SCREENSHOTS.md)
+[Website](https://r0027-ai.github.io/Telvio-IPTV-Player/) · [Download x64](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x64-Setup.exe) · [Download x86](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x86-Setup.exe) · [Privacy](PRIVACY.md) · [FAQ](FAQ.md) · [Requirements](REQUIREMENTS.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Screenshots](SCREENSHOTS.md)
 
 Telvio is a Windows player for **live IPTV from your own M3U or M3U8 playlists**. Save a provider’s playlist once, then pick a channel by category, search or favorites.
 
