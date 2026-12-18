@@ -1,5 +1,7 @@
 # Telvio IPTV Player
 
+[![Windows учун ўрнатиш файлларининг жами юкланишлари](https://raw.githubusercontent.com/R0027-AI/Telvio-IPTV-Player/download-stats/uz.svg)](https://github.com/R0027-AI/Telvio-IPTV-Player/releases)
+
 **1.1.0** · Windows 10 (32 ва 64 бит) ва Windows 11 (64 бит) · [English](README.md)
 
 [Юклаб олиш x64](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x64-Setup.exe) · [Юклаб олиш x86](https://github.com/R0027-AI/Telvio-IPTV-Player/releases/download/v1.1.0/Telvio-IPTV-Player-1.1.0-x86-Setup.exe) · [Махфийлик](PRIVACY.md) · [Савол-жавоб](FAQ.md) · [Тизим талаблари](REQUIREMENTS.md) · [Ёрдам](SUPPORT.md) · [Ўзгаришлар](CHANGELOG.md) · [Режалар](ROADMAP.md) · [Расмлар](SCREENSHOTS.md)
